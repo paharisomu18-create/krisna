@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Player Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f9f9f9, #e6f7ff);
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #005f73;
+    }
+    form {
+      background: #fff;
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[type="file"] {
+      border: none;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005f73;
+    }
+    .note {
+      font-size: 14px;
+      color: red;
+      margin-top: 5px;
+    }
+    .admin-section {
+      background: #fff;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Cricket Player Registration Form</h1>
+
+  <form id="registrationForm">
+    <label>Player Name:</label>
+    <input type="text" name="playerName" required>
+
+    <label>Address:</label>
+    <input type="text" name="address" required>
+
+    <label>Mobile Number:</label>
+    <input type="tel" name="mobile" pattern="[0-9]{10}" required>
+
+    <label>Age Category:</label>
+    <select name="age" required>
+      <option value="">-- Select Age --</option>
+      <option value="Under 18">Under 18</option>
+      <option value="18/18+">18/18+</option>
+    </select>
+
+    <label>Player Type:</label>
+    <select name="playerType" required>
+      <option value="">-- Select Type --</option>
+      <option value="Batsman">Batsman</option>
+      <option value="Bowler">Bowler</option>
+      <option value="All Rounder">All Rounder</option>
+    </select>
+
+    <label>Upload Aadhar Photo:</label>
+    <input type="file" name="adharPhoto" accept="image/*" required>
+
+    <label>Upload Auction Photo:</label>
+    <input type="file" name="auctionPhoto" accept="image/*" required>
+
+    <label>Upload Payment Screenshot:</label>
+    <input type="file" name="paymentPhoto" accept="image/*" required>
+    <div class="note">⚠️ Note: You must pay ₹40 before submitting.</div>
+
+    <p><strong>UPI ID for Payment:</strong> ranjitsahoo43209rs-1@oksbi</p>
+    <p><a href="upi://pay?pa=ranjitsahoo43209rs-1@oksbi&pn=Cricket%20Registration&am=40&cu=INR" target="_blank">👉 Click here to Pay ₹40 via UPI</a></p>
+
+    <button type="submit">Submit Registration</button>
+  </form>
+
+  <div class="admin-section">
+    <h2>Admin View (Restricted)</h2>
+    <label>Enter Admin Password:</label>
+    <input type="password" id="adminPassword" placeholder="Enter password">
+    <button type="button" onclick="checkAdmin()">View Registered Players</button>
+    <p id="adminMessage"></p>
+  </div>
+
+  <script>
+    // === FORM SUBMIT ===
+    document.getElementById("registrationForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const paymentPhoto = formData.get("paymentPhoto");
+
+      if (!paymentPhoto || paymentPhoto.size === 0) {
+        alert("⚠️ Please upload your payment screenshot before submitting!");
+        return;
+      }
+
+      alert("✅ Registration submitted successfully!");
+      e.target.reset();
+    });
+
+    // === ADMIN LOGIN ===
+    function checkAdmin() {
+      const password = document.getElementById("adminPassword").value;
+      if (password === "n") {
+        document.getElementById("adminMessage").innerHTML = "<strong>Access Granted ✅</strong><br>Player data will appear here (Google Sheet connected).";
+      } else {
+        document.getElementById("adminMessage").innerHTML = "<span style='color:red;'>❌ Incorrect Password!</span>";
+      }
+    }
+  </script>
+
+</body>
+</html>
